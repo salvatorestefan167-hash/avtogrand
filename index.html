@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avtogrand avto magazini</title>
+<meta name="claude:search" content="Avtomobil do'koni veb-sayti: yangi va ishlatilgan mashinalar katalogi, ehtiyot qismlar savati, kredit kalkulyatori va test-drayv buyurtma formasi. Qora premium dizayn, qizil urg'u va chizilgan avtomobil illyustratsiyalari. Avtosalon, car dealership, auto shop landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a0a0b;--s1:#131315;--s2:#1c1d20;--line:#2a2b2f;--ink:#f3f2ef;--mut:#a4a4aa;--red:#e5212b;--red2:#ff4a52;--chrome:#c9ccd1}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,Manrope,sans-serif;line-height:1.08;margin:0;font-weight:700}
+h2{font-size:clamp(28px,4vw,44px)}
+p{margin:0}
+a{color:inherit}
+img,svg{max-width:100%}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--red2);outline-offset:2px}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:0;background:var(--red);color:#fff;font-weight:700;text-decoration:none;transition:background .2s}
+.btn:hover{background:var(--red2)}
+.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.ghost:hover{background:var(--s2)}
+.mut{color:var(--mut)}
+.note{font-size:13px;color:var(--mut);margin-top:14px}
+
+/* nav */
+header{position:sticky;top:0;z-index:20;background:rgba(10,10,11,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);min-height:64px}
+.logo{font-family:Unbounded,sans-serif;font-weight:700;font-size:20px;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo i{width:12px;height:12px;background:var(--red);border-radius:3px;transform:rotate(45deg)}
+.links{display:flex;gap:22px;margin-left:auto}
+.links a{text-decoration:none;color:var(--mut);font-weight:600}
+.links a:hover{color:var(--ink)}
+.cartbtn{position:relative;min-height:44px;padding:0 16px}
+.cartbtn b{background:var(--red);color:#fff;border-radius:999px;font-size:13px;min-width:22px;height:22px;display:inline-grid;place-items:center;padding:0 6px}
+@media(max-width:860px){.links{display:none}.cartbtn{margin-left:auto}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 70% 80%,#3a0b0e 0%,transparent 55%),linear-gradient(#0d0d10,#0a0a0b)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;align-items:center}
+.hero h1{font-size:clamp(34px,5vw,52px)}
+.hero p.lead{font-size:18px;color:var(--mut);margin:20px 0 28px;max-width:34em}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px}
+.stats{display:flex;flex-wrap:wrap;gap:28px;margin-top:36px}
+.stats div b{display:block;font-family:Unbounded,sans-serif;font-size:26px}
+.stats div span{color:var(--mut);font-size:14px}
+.scene{width:100%;height:auto;display:block}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.scene{order:-1}}
+
+/* categories strip */
+.cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border-block:1px solid var(--line)}
+.cats a{background:var(--s1);padding:26px max(3vw,16px);text-decoration:none;display:block}
+.cats a:hover{background:var(--s2)}
+.cats h3{font-size:18px;margin-bottom:6px}
+.cats a span{color:var(--mut);font-size:15px}
+@media(max-width:700px){.cats{grid-template-columns:minmax(0,1fr)}}
+
+/* catalog */
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:28px}
+.filters{display:grid;grid-template-columns:minmax(0,2fr) repeat(4,minmax(0,1fr));gap:12px;margin-bottom:28px}
+.filters label{display:grid;gap:6px;font-size:13px;color:var(--mut);font-weight:600}
+.field,select,input[type=text],input[type=tel],input[type=date],textarea{width:100%;min-height:48px;background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+textarea{min-height:96px;resize:vertical}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(135deg,var(--mut) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 15px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:36px}
+input[type=range]{width:100%;accent-color:var(--red);height:44px}
+@media(max-width:960px){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters .q{grid-column:1/-1}}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.seg button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:transparent;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);border-color:#3b3c42}
+.card .pic{background:radial-gradient(ellipse at 50% 100%,#26272b,#141416 70%);padding:18px 10px 4px;position:relative}
+.tag{position:absolute;top:12px;left:12px;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--red);color:#fff}
+.tag.used{background:var(--s2);color:var(--chrome);border:1px solid var(--line)}
+.card .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3{font-size:17px}
+.specs{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--mut);font-size:14px}
+.price{font-family:Unbounded,sans-serif;font-size:22px;margin-top:auto}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row .btn{flex:1;min-height:44px;padding:0 14px}
+.empty{grid-column:1/-1;padding:48px;text-align:center;border:1px dashed var(--line);border-radius:18px;color:var(--mut)}
+
+/* parts */
+.parts{background:var(--s1)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.part{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.part svg{width:56px;height:56px}
+.part h3{font-size:15px;font-family:Manrope,sans-serif;font-weight:700}
+.part .price{font-size:18px}
+.part .btn{min-height:44px}
+
+/* credit */
+.credit .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.calc{background:var(--s1);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,32px);display:grid;gap:18px}
+.calc label{display:grid;gap:2px;font-weight:600}
+.calc label span{display:flex;justify-content:space-between;gap:10px}
+.calc label output{font-family:Unbounded,sans-serif;font-size:15px}
+.res{border-top:1px solid var(--line);padding-top:18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.res b{display:block;font-family:Unbounded,sans-serif;font-size:clamp(20px,3vw,30px)}
+.res .big b{color:var(--red2);font-size:clamp(26px,4vw,40px)}
+.res .big{grid-column:1/-1}
+.bar{height:12px;border-radius:999px;background:var(--s2);overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--mut)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--c)}
+.steps{display:grid;gap:14px;margin-top:24px}
+.steps div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start}
+.steps b{width:44px;height:44px;border-radius:12px;background:var(--s2);display:grid;place-items:center;font-family:Unbounded,sans-serif;color:var(--red2)}
+@media(max-width:860px){.credit .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* form */
+.order{background:linear-gradient(180deg,var(--bg),#160809)}
+.order .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px)}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+form label{display:grid;gap:6px;font-size:14px;font-weight:600;color:var(--mut)}
+form .full{grid-column:1/-1}
+.ok{grid-column:1/-1;padding:16px;border-radius:12px;background:#10261a;border:1px solid #1f5a37;color:#b9f0cc;display:none}
+.err{color:var(--red2);font-size:13px;min-height:1em}
+.contact{display:grid;gap:18px;margin-top:28px}
+.contact div{border-top:1px solid var(--line);padding-top:14px}
+.contact b{display:block;font-size:18px}
+@media(max-width:860px){.order .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){form{grid-template-columns:minmax(0,1fr)}}
+
+footer{border-top:1px solid var(--line);background:#070708}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
+footer .links{display:flex;margin:0;flex-wrap:wrap}
+
+/* modal & drawer */
+.shade{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:40;display:none;align-items:center;justify-content:center;padding:16px}
+.shade.on{display:flex}
+.modal{background:var(--s1);border:1px solid var(--line);border-radius:22px;width:min(760px,100%);max-height:90vh;overflow:auto}
+.modal .pic{background:radial-gradient(ellipse at 50% 100%,#2a2b30,#131315 70%);padding:24px}
+.modal .in{padding:22px 24px 26px;display:grid;gap:14px}
+.mspecs{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.mspecs div{background:var(--bg);border-radius:12px;padding:10px 12px}
+.mspecs span{display:block;font-size:13px;color:var(--mut)}
+.x{position:sticky;top:12px;float:right;margin:12px 12px 0 0;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);font-size:22px;line-height:1;z-index:2}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--s1);border-left:1px solid var(--line);z-index:41;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.drawer .top{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+.drawer .top .x{float:none;position:static;margin:0}
+.items{flex:1;overflow:auto;padding:12px 20px;display:grid;gap:10px;align-content:start}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--bg)}
+.drawer .foot{padding:16px 20px;border-top:1px solid var(--line);display:grid;gap:12px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-weight:700;z-index:50;transition:transform .25s}
+.toast.on{transform:translateX(-50%)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+  <nav>
+    <a class="logo" href="#top"><i></i>Avtogrand</a>
+    <div class="links">
+      <a href="#katalog">Katalog</a>
+      <a href="#qismlar">Ehtiyot qismlar</a>
+      <a href="#kredit">Kredit</a>
+      <a href="#aloqa">Aloqa</a>
+    </div>
+    <button class="btn ghost cartbtn" id="openCart" aria-label="Savatni ochish">Savat <b id="cartCount">0</b></button>
+  </nav>
+</header>
+
+<section class="hero band" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Orzuingizdagi mashina bir qadam narida</h1>
+      <p class="lead">Yangi va ishlatilgan avtomobillar, original ehtiyot qismlar va qulay kredit — barchasi bitta salonda. Har bir mashina texnik ko'rikdan o'tgan.</p>
+      <div class="acts">
+        <a class="btn" href="#katalog">Katalogni ko'rish</a>
+        <a class="btn ghost" href="#aloqa">Test-drayvga yozilish</a>
+      </div>
+      <div class="stats">
+        <div><b id="statCars">0</b><span>mashina sotuvda</span></div>
+        <div><b>0%</b><span>boshlang'ich to'lovdan kredit</span></div>
+        <div><b>1 yil</b><span>B/U mashinalarga kafolat</span></div>
+      </div>
+    </div>
+    <svg class="scene" viewBox="0 0 720 440" role="img" aria-label="Kechki shahar fonida qizil sport avtomobil">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#121218"/><stop offset="1" stop-color="#2a0c10"/></linearGradient>
+        <linearGradient id="road" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a1a1e"/><stop offset="1" stop-color="#0a0a0b"/></linearGradient>
+        <linearGradient id="hb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5058"/><stop offset=".55" stop-color="#c3141d"/><stop offset="1" stop-color="#6a070c"/></linearGradient>
+        <linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5d6a7c"/><stop offset="1" stop-color="#14181f"/></linearGradient>
+        <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff2a33" stop-opacity=".55"/><stop offset="1" stop-color="#ff2a33" stop-opacity="0"/></radialGradient>
+      </defs>
+      <rect width="720" height="440" rx="28" fill="url(#sky)"/>
+      <g fill="#1b1b22">
+        <rect x="30" y="120" width="60" height="180"/><rect x="100" y="80" width="46" height="220"/><rect x="156" y="140" width="70" height="160"/>
+        <rect x="470" y="96" width="54" height="204"/><rect x="534" y="140" width="80" height="160"/><rect x="624" y="70" width="60" height="230"/>
+      </g>
+      <g fill="#24242d">
+        <rect x="236" y="170" width="56" height="130"/><rect x="300" y="130" width="40" height="170"/><rect x="390" y="160" width="70" height="140"/>
+      </g>
+      <g fill="#e5a33a" opacity=".5">
+        <rect x="110" y="100" width="6" height="8"/><rect x="128" y="130" width="6" height="8"/><rect x="110" y="170" width="6" height="8"/>
+        <rect x="484" y="120" width="6" height="8"/><rect x="504" y="160" width="6" height="8"/><rect x="640" y="100" width="6" height="8"/><rect x="660" y="150" width="6" height="8"/>
+        <rect x="46" y="150" width="6" height="8"/><rect x="560" y="170" width="6" height="8"/>
+      </g>
+      <path d="M0 300H720V412Q720 440 692 440H28Q0 440 0 412Z" fill="url(#road)"/>
+      <g fill="#3a3a42"><rect x="40" y="372" width="70" height="5" rx="2"/><rect x="200" y="372" width="70" height="5" rx="2"/><rect x="450" y="372" width="70" height="5" rx="2"/><rect x="610" y="372" width="70" height="5" rx="2"/></g>
+      <ellipse cx="360" cy="338" rx="300" ry="50" fill="url(#glow)"/>
+      <ellipse cx="360" cy="336" rx="262" ry="14" fill="#000" opacity=".7"/>
+      <g transform="translate(90 150) scale(1.7)">
+        <path d="M20 100Q20 82 44 76L110 66Q140 42 172 40L210 42Q238 48 262 68L294 74Q306 78 304 98L304 104Q304 110 296 110L28 110Q20 110 20 104Z" fill="url(#hb)"/>
+        <path d="M122 66Q146 50 172 48L206 50Q226 54 244 68Z" fill="url(#hg)"/>
+        <path d="M44 80L110 70Q150 66 262 72" fill="none" stroke="#ffb3b6" stroke-width="1.4" opacity=".7"/>
+        <path d="M30 98L300 98" stroke="#5a060b" stroke-width="2"/>
+        <path d="M286 80L302 84L300 90L284 88Z" fill="#fff4d6"/>
+        <path d="M22 86L34 84L34 92L22 94Z" fill="#ff2a33"/>
+        <g><circle cx="82" cy="106" r="22" fill="#0b0b0c"/><circle cx="82" cy="106" r="13" fill="#9aa0a8"/><circle cx="82" cy="106" r="5" fill="#2b2d31"/></g>
+        <g><circle cx="248" cy="106" r="22" fill="#0b0b0c"/><circle cx="248" cy="106" r="13" fill="#9aa0a8"/><circle cx="248" cy="106" r="5" fill="#2b2d31"/></g>
+      </g>
+      <path d="M612 300L720 290L720 320L612 312Z" fill="#fff4d6" opacity=".08"/>
+    </svg>
+  </div>
+</section>
+
+<div class="cats">
+  <a href="#katalog" data-go="new"><h3>Yangi avtomobillar</h3><span>Rasmiy kafolat va zavod komplektatsiyasi</span></a>
+  <a href="#katalog" data-go="used"><h3>Ishlatilgan mashinalar</h3><span>Tekshirilgan, hujjatlari toza</span></a>
+  <a href="#qismlar"><h3>Ehtiyot qismlar</h3><span>Moy, shinalar, tormoz va boshqalar</span></a>
+</div>
+
+<section class="band" id="katalog">
+  <div class="wrap">
+    <div class="head">
+      <h2>Avtomobillar katalogi</h2>
+      <p class="mut" id="found">—</p>
+    </div>
+    <div class="seg" role="group" aria-label="Holati">
+      <button type="button" data-k="all" aria-pressed="true">Hammasi</button>
+      <button type="button" data-k="new" aria-pressed="false">Yangi</button>
+      <button type="button" data-k="used" aria-pressed="false">Ishlatilgan</button>
+    </div>
+    <div class="filters">
+      <label class="q">Qidiruv<input type="text" id="q" placeholder="Masalan: Malibu yoki BYD"></label>
+      <label>Marka<select id="brand"><option value="">Barchasi</option></select></label>
+      <label>Kuzov<select id="body"><option value="">Barchasi</option><option value="sedan">Sedan</option><option value="suv">Krossover</option><option value="coupe">Kupe</option></select></label>
+      <label>Narxi gacha<select id="max"><option value="">Cheklovsiz</option><option value="15000">$15 000</option><option value="25000">$25 000</option><option value="40000">$40 000</option></select></label>
+      <label>Saralash<select id="sort"><option value="new">Avval yangilari</option><option value="cheap">Arzonroq</option><option value="exp">Qimmatroq</option></select></label>
+    </div>
+    <div class="grid" id="cars"></div>
+    <p class="note">Narxlar va mashinalar namuna sifatida ko'rsatilgan.</p>
+  </div>
+</section>
+
+<section class="band parts" id="qismlar">
+  <div class="wrap">
+    <div class="head">
+      <h2>Ehtiyot qismlar</h2>
+      <p class="mut">Savatga qo'shing — menejer qo'ng'iroq qilib, yetkazib berishni kelishadi.</p>
+    </div>
+    <div class="pgrid" id="parts"></div>
+  </div>
+</section>
+
+<section class="band credit" id="kredit">
+  <div class="wrap">
+    <div>
+      <h2>Kreditni oldindan hisoblang</h2>
+      <p class="mut" style="margin-top:14px;max-width:32em">Oylik to'lovni darhol ko'ring. Yakuniy shartlarni bank hamkorimiz arizangiz asosida tasdiqlaydi.</p>
+      <div class="steps">
+        <div><b>1</b><p><strong>Mashinani tanlang</strong><br><span class="mut">Katalogdan yoki salonga kelib</span></p></div>
+        <div><b>2</b><p><strong>Ariza qoldiring</strong><br><span class="mut">Pasport va daromad ma'lumoti kifoya</span></p></div>
+        <div><b>3</b><p><strong>Kalitlarni oling</strong><br><span class="mut">Tasdiqdan so'ng 1–2 kunda</span></p></div>
+      </div>
+    </div>
+    <div class="calc">
+      <label for="cPrice"><span>Mashina narxi <output id="oPrice"></output></span><input type="range" id="cPrice" min="8000" max="80000" step="500" value="26000"></label>
+      <label for="cDown"><span>Boshlang'ich to'lov <output id="oDown"></output></span><input type="range" id="cDown" min="0" max="70" step="5" value="30"></label>
+      <label for="cTerm"><span>Muddat <output id="oTerm"></output></span><input type="range" id="cTerm" min="12" max="60" step="6" value="36"></label>
+      <label for="cRate"><span>Yillik foiz stavkasi <output id="oRate"></output></span><input type="range" id="cRate" min="10" max="30" step="1" value="22"></label>
+      <div class="res">
+        <div class="big"><span class="mut">Oylik to'lov</span><b id="rMonth">—</b></div>
+        <div><span class="mut">Kredit summasi</span><b id="rLoan">—</b></div>
+        <div><span class="mut">Ortiqcha to'lov</span><b id="rOver">—</b></div>
+      </div>
+      <div class="bar" aria-hidden="true"><i id="bDown" style="background:var(--chrome)"></i><i id="bLoan" style="background:#6b6d74"></i><i id="bInt" style="background:var(--red)"></i></div>
+      <div class="legend"><span style="--c:var(--chrome)">Boshlang'ich</span><span style="--c:#6b6d74">Kredit</span><span style="--c:var(--red)">Foizlar</span></div>
+      <p class="note" style="margin:0">Hisob taxminiy, annuitet usulida.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band order" id="aloqa">
+  <div class="wrap">
+    <div>
+      <h2>Test-drayv yoki qo'ng'iroq</h2>
+      <p class="mut" style="margin-top:14px">Formani to'ldiring — 15 daqiqa ichida bog'lanamiz.</p>
+      <div class="contact">
+        <div><span class="mut">Telefon</span><b>+998 90 555 00 00</b></div>
+        <div><span class="mut">Manzil</span><b>Toshkent sh., Avtosalon ko'chasi, 1</b></div>
+        <div><span class="mut">Ish vaqti</span><b>Har kuni 9:00 — 20:00</b></div>
+      </div>
+      <p class="note">Kontaktlar namuna — o'zingiznikiga almashtiring.</p>
+    </div>
+    <form id="form" novalidate>
+      <label>Ismingiz<input type="text" id="fName" autocomplete="name" required></label>
+      <label>Telefon<input type="tel" id="fPhone" autocomplete="tel" placeholder="+998 __ ___ __ __" required></label>
+      <label>Maqsad<select id="fType"><option>Test-drayv</option><option>Kredit bo'yicha maslahat</option><option>Ehtiyot qism buyurtmasi</option><option>Mashinamni sotmoqchiman</option></select></label>
+      <label>Qulay sana<input type="date" id="fDate"></label>
+      <label class="full">Qiziqtirgan mashina<select id="fCar"><option value="">Hali tanlamadim</option></select></label>
+      <label class="full">Izoh<textarea id="fMsg" placeholder="Savollaringiz yoki istaklaringiz"></textarea></label>
+      <p class="err full" id="fErr"></p>
+      <button class="btn full" type="submit">Yuborish</button>
+      <div class="ok" id="fOk"></div>
+    </form>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:28px">
+  <div class="wrap">
+    <a class="logo" href="#top"><i></i>Avtogrand</a>
+    <div class="links">
+      <a href="#katalog">Katalog</a><a href="#qismlar">Qismlar</a><a href="#kredit">Kredit</a><a href="#aloqa">Aloqa</a>
+    </div>
+    <span class="mut" style="font-size:14px">© 2026 Avtogrand</span>
+  </div>
+</footer>
+
+<div class="shade" id="shade"><div class="modal" role="dialog" aria-modal="true" aria-label="Mashina haqida" id="modal"></div></div>
+<aside class="drawer" id="drawer" aria-label="Savat">
+  <div class="top"><h3 style="font-size:18px">Savat</h3><button class="x" id="closeCart" aria-label="Yopish">×</button></div>
+  <div class="items" id="items"></div>
+  <div class="foot"><div style="display:flex;justify-content:space-between"><span class="mut">Jami</span><b id="total">0 so'm</b></div><button class="btn" id="checkout">Buyurtma berish</button></div>
+</aside>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const usd=n=>'$'+Math.round(n).toLocaleString('ru-RU').replace(/,/g,' ');
+const som=n=>Math.round(n).toLocaleString('ru-RU')+" so'm";
+
+const cars=[
+ {id:1,b:'Chevrolet',m:'Malibu 2 Turbo',y:2025,k:'new',t:'sedan',c:'#1d2a44',p:33500,km:0,e:'2.0 Turbo, 250 o.k.',g:'Avtomat',f:'Benzin'},
+ {id:2,b:'BYD',m:'Song Plus DM-i',y:2025,k:'new',t:'suv',c:'#d9dbe0',p:31900,km:0,e:'1.5 Gibrid',g:'Variator',f:'Gibrid'},
+ {id:3,b:'Chevrolet',m:'Cobalt',y:2024,k:'new',t:'sedan',c:'#f2f2f2',p:13900,km:0,e:'1.5, 106 o.k.',g:'Avtomat',f:'Benzin'},
+ {id:4,b:'Kia',m:'K5',y:2022,k:'used',t:'sedan',c:'#b3141c',p:24500,km:38000,e:'2.0, 150 o.k.',g:'Avtomat',f:'Benzin'},
+ {id:5,b:'Toyota',m:'Camry 70',y:2021,k:'used',t:'sedan',c:'#121214',p:27800,km:54000,e:'2.5, 181 o.k.',g:'Avtomat',f:'Benzin'},
+ {id:6,b:'Chevrolet',m:'Tracker',y:2025,k:'new',t:'suv',c:'#8a2d1f',p:19900,km:0,e:'1.2 Turbo',g:'Avtomat',f:'Benzin'},
+ {id:7,b:'Hyundai',m:'Tucson',y:2023,k:'used',t:'suv',c:'#5a6470',p:28900,km:21000,e:'2.0, 156 o.k.',g:'Avtomat',f:'Benzin'},
+ {id:8,b:'BYD',m:'Seal',y:2025,k:'new',t:'coupe',c:'#2a6f8f',p:41500,km:0,e:'Elektr, 530 km zaryad',g:'Reduktor',f:'Elektr'},
+ {id:9,b:'Chevrolet',m:'Gentra',y:2020,k:'used',t:'sedan',c:'#9aa0a8',p:10400,km:86000,e:'1.5, 107 o.k.',g:'Mexanika',f:'Benzin'},
+ {id:10,b:'Ford',m:'Mustang',y:2019,k:'used',t:'coupe',c:'#e5b90f',p:36000,km:47000,e:'2.3 EcoBoost',g:'Avtomat',f:'Benzin'},
+];
+
+const parts=[
+ {id:'p1',n:'Motor moyi 5W-30, 4 l',p:420000,i:'oil'},
+ {id:'p2',n:'Qishki shina R16, 1 dona',p:980000,i:'tire'},
+ {id:'p3',n:'Tormoz kolodkasi (old)',p:310000,i:'disc'},
+ {id:'p4',n:'Akkumulyator 60 Ah',p:1250000,i:'bat'},
+ {id:'p5',n:'Havo filtri',p:95000,i:'filter'},
+ {id:'p6',n:'LED fara lampasi, juft',p:360000,i:'lamp'},
+ {id:'p7',n:'Tormoz diski',p:540000,i:'disc'},
+ {id:'p8',n:'Salon gilamchalari',p:280000,i:'mat'},
+];
+
+const shapes={
+ sedan:{b:'M20 98Q18 78 40 72L92 64Q118 40 150 36L208 36Q236 38 258 62L290 70Q306 74 304 96L304 104Q304 110 296 110L28 110Q20 110 20 102Z',w:['M104 64Q124 46 150 44L176 44L176 64Z','M184 44L206 44Q228 46 244 64L184 64Z'],h:'M42 76L100 68Q190 62 286 74'},
+ suv:{b:'M18 100Q16 74 36 68L80 62L104 30Q108 24 118 24L236 24Q250 24 258 34L280 62Q304 68 304 92L304 104Q304 110 296 110L26 110Q18 110 18 102Z',w:['M112 60L126 34L176 34L176 60Z','M184 34L238 34Q246 34 252 44L264 60L184 60Z'],h:'M38 72L84 66Q180 62 282 68'},
+ coupe:{b:'M20 100Q20 82 44 76L110 66Q140 42 172 40L210 42Q238 48 262 68L294 74Q306 78 304 98L304 104Q304 110 296 110L28 110Q20 110 20 104Z',w:['M122 66Q146 50 172 48L206 50Q226 54 244 68Z'],h:'M44 80L110 70Q150 66 262 72'}
+};
+const shade=(hex,a)=>{const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const f=v=>Math.max(0,Math.min(255,Math.round(a>0?v+(255-v)*a:v*(1+a))));return`rgb(${f(r)},${f(g)},${f(b)})`};
+const carSVG=(c,id)=>{const s=shapes[c.t],g='g'+id;return`<svg viewBox="0 0 320 132" role="img" aria-label="${esc(c.b+' '+c.m)}">
+<defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${shade(c.c,.35)}"/><stop offset=".55" stop-color="${c.c}"/><stop offset="1" stop-color="${shade(c.c,-.55)}"/></linearGradient>
+<linearGradient id="${g}w" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a8698"/><stop offset="1" stop-color="#151920"/></linearGradient></defs>
+<ellipse cx="162" cy="116" rx="148" ry="9" fill="#000" opacity=".55"/>
+<path d="${s.b}" fill="url(#${g})"/>${s.w.map(w=>`<path d="${w}" fill="url(#${g}w)"/>`).join('')}
+<path d="${s.h}" fill="none" stroke="#fff" stroke-width="1.2" opacity=".35"/>
+<path d="M286 80L302 84L300 90L284 88Z" fill="#fff4d6"/><path d="M21 86L33 84L33 92L21 94Z" fill="#ff2a33"/>
+${[82,244].map(x=>`<circle cx="${x}" cy="106" r="21" fill="#0b0b0c"/><circle cx="${x}" cy="106" r="12" fill="#9aa0a8"/><circle cx="${x}" cy="106" r="4.5" fill="#2b2d31"/>`).join('')}</svg>`};
+
+const icons={
+ oil:'<path d="M14 22h22l6 8v18H14z" fill="#2b2d31"/><path d="M18 26h14v6H18z" fill="#e5212b"/><path d="M42 30l8-6v6" fill="none" stroke="#c9ccd1" stroke-width="3"/><path d="M50 36q3 6 0 8q-3-2 0-8z" fill="#e5a33a"/>',
+ tire:'<circle cx="28" cy="28" r="24" fill="#1a1a1d"/><circle cx="28" cy="28" r="24" fill="none" stroke="#3a3b40" stroke-width="5" stroke-dasharray="4 4"/><circle cx="28" cy="28" r="12" fill="#9aa0a8"/><circle cx="28" cy="28" r="4" fill="#2b2d31"/>',
+ disc:'<circle cx="28" cy="28" r="22" fill="#9aa0a8"/><circle cx="28" cy="28" r="9" fill="#2b2d31"/><path d="M8 18a24 24 0 0 1 16-12l2 10a12 12 0 0 0-8 6z" fill="#e5212b"/>',
+ bat:'<rect x="6" y="16" width="44" height="30" rx="4" fill="#2b2d31"/><rect x="12" y="10" width="8" height="6" fill="#c9ccd1"/><rect x="36" y="10" width="8" height="6" fill="#c9ccd1"/><path d="M14 30h8M18 26v8M34 30h8" stroke="#e5212b" stroke-width="3"/>',
+ filter:'<rect x="8" y="14" width="40" height="28" rx="4" fill="#c9ccd1"/>'+[14,20,26,32,38].map(x=>`<rect x="${x}" y="18" width="3" height="20" fill="#6b6d74"/>`).join(''),
+ lamp:'<path d="M10 16h18q16 0 16 12t-16 12H10z" fill="#c9ccd1"/><path d="M14 20h14q11 0 11 8t-11 8H14z" fill="#fff4d6"/><path d="M46 22h8M46 28h8M46 34h8" stroke="#e5a33a" stroke-width="3"/>',
+ mat:'<path d="M12 8h26l6 40H8z" fill="#2b2d31"/>'+[16,24,32].map(y=>`<path d="M14 ${y}h26" stroke="#4a4b52" stroke-width="3"/>`).join('')+'<path d="M12 8h26l6 40H8z" fill="none" stroke="#e5212b" stroke-width="2"/>'
+};
+
+/* catalog */
+let kind='all';
+const brands=[...new Set(cars.map(c=>c.b))].sort();
+$('brand').insertAdjacentHTML('beforeend',brands.map(b=>`<option>${esc(b)}</option>`).join(''));
+$('fCar').insertAdjacentHTML('beforeend',cars.map(c=>`<option value="${c.id}">${esc(c.b+' '+c.m+', '+c.y)}</option>`).join(''));
+$('statCars').textContent=cars.length;
+const bodyName={sedan:'Sedan',suv:'Krossover',coupe:'Kupe'};
+
+function render(){
+  const q=$('q').value.trim().toLowerCase(),br=$('brand').value,bd=$('body').value,mx=+$('max').value||Infinity,so=$('sort').value;
+  let list=cars.filter(c=>(kind==='all'||c.k===kind)&&(!br||c.b===br)&&(!bd||c.t===bd)&&c.p<=mx&&(!q||(c.b+' '+c.m).toLowerCase().includes(q)));
+  list.sort(so==='cheap'?(a,b)=>a.p-b.p:so==='exp'?(a,b)=>b.p-a.p:(a,b)=>b.y-a.y||a.p-b.p);
+  $('found').textContent=list.length+' ta mashina topildi';
+  $('cars').innerHTML=list.length?list.map(c=>`<article class="card">
+    <div class="pic"><span class="tag ${c.k}">${c.k==='new'?'Yangi':'Ishlatilgan'}</span>${carSVG(c,c.id)}</div>
+    <div class="body"><h3>${esc(c.b)} ${esc(c.m)}</h3>
+    <div class="specs"><span>${c.y}</span><span>${bodyName[c.t]}</span><span>${c.km?c.km.toLocaleString('ru-RU')+' km':'0 km'}</span><span>${esc(c.f)}</span></div>
+    <div class="price">${usd(c.p)}</div>
+    <div class="row"><button class="btn ghost" data-more="${c.id}">Batafsil</button><button class="btn" data-drive="${c.id}">Test-drayv</button></div></div></article>`).join('')
+    :`<div class="empty">Bu filtrlar bo'yicha mashina topilmadi. <button class="btn ghost" id="reset" style="margin-top:12px">Filtrlarni tozalash</button></div>`;
+}
+function setKind(k){kind=k;document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));render()}
+document.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setKind(b.dataset.k)});
+['q','brand','body','max','sort'].forEach(i=>$(i).addEventListener('input',render));
+document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',()=>setKind(a.dataset.go)));
+
+const toDrive=id=>{$('fCar').value=id;$('fType').value='Test-drayv';closeModal();$('aloqa').scrollIntoView();setTimeout(()=>$('fName').focus({preventScroll:true}),400)};
+$('cars').addEventListener('click',e=>{
+  const m=e.target.closest('[data-more]'),d=e.target.closest('[data-drive]');
+  if(m)openModal(+m.dataset.more);
+  if(d)toDrive(+d.dataset.drive);
+  if(e.target.id==='reset'){$('q').value='';['brand','body','max'].forEach(i=>$(i).value='');setKind('all')}
+});
+
+/* modal */
+let lastFocus=null;
+function openModal(id){
+  const c=cars.find(x=>x.id===id);lastFocus=document.activeElement;
+  const month=pay(c.p,30,36,22).m;
+  $('modal').innerHTML=`<button class="x" id="mx" aria-label="Yopish">×</button><div class="pic">${carSVG(c,'m'+c.id)}</div>
+  <div class="in"><span class="mut">${c.k==='new'?'Yangi':'Ishlatilgan'} · ${c.y}</span><h2 style="font-size:clamp(24px,4vw,34px)">${esc(c.b)} ${esc(c.m)}</h2>
+  <div class="price">${usd(c.p)} <span class="mut" style="font-family:Manrope;font-size:15px">yoki oyiga ~${usd(month)} dan</span></div>
+  <div class="mspecs">${[['Dvigatel',c.e],['Uzatmalar qutisi',c.g],['Yoqilg\'i',c.f],['Kuzov',bodyName[c.t]],['Probeg',c.km?c.km.toLocaleString('ru-RU')+' km':'Yangi'],['Kafolat',c.k==='new'?'3 yil':'1 yil']].map(([a,b])=>`<div><span>${a}</span><b>${esc(b)}</b></div>`).join('')}</div>
+  <div class="row"><button class="btn" id="mDrive">Test-drayvga yozilish</button><button class="btn ghost" id="mCredit">Kreditni hisoblash</button></div></div>`;
+  $('shade').classList.add('on');$('mx').focus();
+  $('mx').onclick=closeModal;$('mDrive').onclick=()=>toDrive(c.id);
+  $('mCredit').onclick=()=>{$('cPrice').value=Math.min(80000,c.p);calc();closeModal();$('kredit').scrollIntoView()};
+}
+function closeModal(){$('shade').classList.remove('on');lastFocus?.focus?.({preventScroll:true})}
+$('shade').addEventListener('click',e=>{if(e.target.id==='shade')closeModal()});
+
+/* parts + cart */
+let cart={};
+try{cart=JSON.parse(localStorage.getItem('ag-cart')||'{}')||{}}catch(e){cart={}}
+const save=()=>{try{localStorage.setItem('ag-cart',JSON.stringify(cart))}catch(e){}};
+$('parts').innerHTML=parts.map(p=>`<div class="part"><svg viewBox="0 0 56 56" aria-hidden="true">${icons[p.i]}</svg><h3>${esc(p.n)}</h3><div class="price">${som(p.p)}</div><button class="btn ghost" data-add="${p.id}">Savatga qo'shish</button></div>`).join('');
+$('parts').addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(!b)return;cart[b.dataset.add]=(cart[b.dataset.add]||0)+1;save();drawCart();toast("Savatga qo'shildi")});
+function drawCart(){
+  const ids=Object.keys(cart).filter(k=>cart[k]>0&&parts.some(p=>p.id===k));
+  const n=ids.reduce((s,k)=>s+cart[k],0),tot=ids.reduce((s,k)=>s+cart[k]*parts.find(p=>p.id===k).p,0);
+  $('cartCount').textContent=n;$('total').textContent=som(tot);
+  $('items').innerHTML=ids.length?ids.map(k=>{const p=parts.find(x=>x.id===k);return`<div class="item"><div><b>${esc(p.n)}</b><div class="mut" style="font-size:14px">${som(p.p*cart[k])}</div></div>
+  <div class="qty"><button data-d="${k}" aria-label="Kamaytirish">−</button><span style="min-width:24px;text-align:center">${cart[k]}</span><button data-i="${k}" aria-label="Ko'paytirish">+</button></div></div>`}).join('')
+  :'<p class="mut" style="padding:24px 0">Savat hozircha bo\'sh. Ehtiyot qismlar bo\'limidan tanlang.</p>';
+  $('checkout').disabled=!ids.length;$('checkout').style.opacity=ids.length?1:.5;
+}
+$('items').addEventListener('click',e=>{const d=e.target.dataset.d,i=e.target.dataset.i;if(d){cart[d]--;if(cart[d]<=0)delete cart[d]}if(i)cart[i]++;if(d||i){save();drawCart()}});
+const openCart=o=>$('drawer').classList.toggle('on',o);
+$('openCart').onclick=()=>{openCart(true);$('closeCart').focus()};
+$('closeCart').onclick=()=>openCart(false);
+$('checkout').onclick=()=>{
+  const list=Object.keys(cart).map(k=>`${parts.find(p=>p.id===k).n} × ${cart[k]}`).join('\n');
+  $('fType').value='Ehtiyot qism buyurtmasi';$('fMsg').value='Buyurtma:\n'+list+'\nJami: '+$('total').textContent;
+  openCart(false);$('aloqa').scrollIntoView();
+};
+let tt;function toast(t){$('toast').textContent=t;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),1800)}
+addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();openCart(false)}});
+
+/* credit */
+function pay(price,downPct,term,rate){
+  const loan=price*(1-downPct/100),r=rate/1200,m=loan?loan*r/(1-(1+r)**-term):0;
+  return{loan,m,over:m*term-loan,down:price-loan};
+}
+function calc(){
+  const p=+$('cPrice').value,d=+$('cDown').value,t=+$('cTerm').value,r=+$('cRate').value,x=pay(p,d,t,r);
+  $('oPrice').textContent=usd(p);$('oDown').textContent=d+'% · '+usd(x.down);$('oTerm').textContent=t+' oy';$('oRate').textContent=r+'%';
+  $('rMonth').textContent=usd(x.m);$('rLoan').textContent=usd(x.loan);$('rOver').textContent=usd(x.over);
+  const all=x.down+x.loan+x.over;
+  $('bDown').style.width=x.down/all*100+'%';$('bLoan').style.width=x.loan/all*100+'%';$('bInt').style.width=x.over/all*100+'%';
+}
+['cPrice','cDown','cTerm','cRate'].forEach(i=>$(i).addEventListener('input',calc));
+
+/* form */
+$('form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=$('fName').value.trim(),ph=$('fPhone').value.replace(/\D/g,'');
+  if(!name){$('fErr').textContent='Ismingizni kiriting';$('fName').focus();return}
+  if(ph.length<9){$('fErr').textContent="Telefon raqamini to'liq kiriting";$('fPhone').focus();return}
+  $('fErr').textContent='';
+  const car=$('fCar').selectedOptions[0];
+  $('fOk').textContent=`Rahmat, ${name}! «${$('fType').value}»${$('fCar').value?' — '+car.textContent:''} bo'yicha arizangiz qabul qilindi. Bu namunaviy sayt: ariza hali hech qayerga yuborilmaydi — uni haqiqiy serverga ulash kerak.`;
+  $('fOk').style.display='block';
+  e.target.reset();
+});
+
+render();drawCart();calc();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
